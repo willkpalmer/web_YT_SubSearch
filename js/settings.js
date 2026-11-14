@@ -199,7 +199,7 @@ async function renderChannels() {
     el('td', {}, c.lastSync ? formatAge(c.lastSync) : 'never'),
     el('td', {}, el('input', {
       type: 'checkbox', checked: c.enabled !== false, title: 'Include this channel when syncing',
-      onchange: (e) => store.put('channels', { ...c, enabled: e.target.checked }),
+      onchange: async (e) => store.put('channels', { ...((await store.get('channels', c.id)) || c), enabled: e.target.checked }),
     })),
     el('td', {},
       el('button', { class: 'btn small', onclick: () => syncOne(c) }, 'Sync'), ' ',

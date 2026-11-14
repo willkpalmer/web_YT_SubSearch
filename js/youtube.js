@@ -205,7 +205,9 @@ export async function syncChannel(channel, settings = store.getSettings()) {
   }
 
   if (added.length) await store.putMany('videos', added);
-  await store.put('channels', { ...channel, lastSync: Date.now() });
+  // Re-read first so changes made meanwhile (e.g. starring it as a favourite) aren't lost.
+  const latest = (await store.get('channels', channel.id)) || channel;
+  await store.put('channels', { ...latest, lastSync: Date.now() });
   return added.length;
 }
 

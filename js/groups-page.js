@@ -43,8 +43,8 @@ async function render() {
       total += counts.get(c.id)?.videos || 0;
       unwatched += counts.get(c.id)?.unwatched || 0;
     }
-    return el('a', { class: 'group-card', href: `index.html?group=${encodeURIComponent(g.name)}` },
-      el('h2', {}, g.name),
+    return el('a', { class: `group-card${g.favourite ? ' favourites' : ''}`, href: `index.html?group=${encodeURIComponent(g.name)}` },
+      el('h2', {}, g.favourite ? el('span', { class: 'star' }, '\u2605 ') : null, g.name),
       el('div', { class: 'meta' },
         `${g.channels.length} channel${g.channels.length === 1 ? '' : 's'} · ${total.toLocaleString()} videos · ${unwatched.toLocaleString()} unwatched`),
       el('div', { class: 'avatars' }, ...g.channels.slice(0, 12).map((c) => (c.thumb

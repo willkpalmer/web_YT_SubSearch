@@ -5,6 +5,8 @@
 
 export const MAX_GROUPS = 20;
 export const OTHER = 'Other';
+// Channels starred on the Channels page; always the first group.
+export const FAVOURITES = 'Favourites';
 
 const MUSIC = 'Music';
 const GAMING = 'Gaming';
@@ -87,7 +89,10 @@ export function groupsOf(channels) {
       map.get(g).push(c);
     }
   }
-  return [...map.entries()]
-    .map(([name, list]) => ({ name, channels: list.sort((a, b) => a.title.localeCompare(b.title)) }))
-    .sort((a, b) => (a.name === OTHER) - (b.name === OTHER) || b.channels.length - a.channels.length || a.name.localeCompare(b.name));
+  const favs = channels.filter((c) => c.favourite);
+  const byTitle = (a, b) => a.title.localeCompare(b.title);
+  const favGroup = favs.length ? [{ name: FAVOURITES, favourite: true, channels: favs.sort(byTitle) }] : [];
+  return favGroup.concat([...map.entries()]
+    .map(([name, list]) => ({ name, channels: list.sort(byTitle) }))
+    .sort((a, b) => (a.name === OTHER) - (b.name === OTHER) || b.channels.length - a.channels.length || a.name.localeCompare(b.name)));
 }

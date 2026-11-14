@@ -208,6 +208,15 @@ code { background: var(--chip); padding: 1px 5px; border-radius: 4px; }
 .letter-group h2 { margin: 14px 0 6px; font-size: 14px; color: var(--muted); scroll-margin-top: 110px; }
 .channel-list { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
 .channel-list li + li { border-top: 1px solid var(--border); }
+.channel-item { display: flex; align-items: center; }
+.channel-item .channel-row { flex: 1; min-width: 0; padding-left: 4px; }
+.fav { flex: none; align-self: stretch; width: 44px; border: 0; background: none; cursor: pointer; font-size: 22px; line-height: 1; color: var(--muted); }
+.fav:hover { color: var(--started); background: var(--chip); }
+.fav.on { color: var(--started); }
+.fav-link { text-decoration: none; color: var(--started) !important; }
+.fav-link:hover { text-decoration: underline; }
+.group-card.favourites { border-color: var(--started); }
+.group-card .star { color: var(--started); }
 .channel-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; text-decoration: none; }
 .channel-row:hover { background: var(--chip); }
 .channel-row img, .channel-row .avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; background: var(--chip); }
