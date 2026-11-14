@@ -53,11 +53,7 @@ button, input, select {
   border-bottom: 1px solid var(--border);
 }
 .brand { font-weight: 700; font-size: 16px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-.brand .logo { width: 26px; height: 18px; border-radius: 5px; background: var(--accent); position: relative; }
-.brand .logo::after {
-  content: ""; position: absolute; left: 10px; top: 4.5px;
-  border-left: 8px solid #fff; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent;
-}
+.brand .logo { width: 26px; height: 26px; flex: none; background: url(../img/icon.svg) center / contain no-repeat; }
 .topbar nav { display: flex; gap: 4px; }
 .topbar nav a { text-decoration: none; padding: 6px 12px; border-radius: 8px; color: var(--muted); }
 .topbar nav a.active, .topbar nav a:hover { background: var(--chip); color: var(--text); }
