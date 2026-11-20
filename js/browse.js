@@ -152,6 +152,11 @@ function renderMore() {
 
 // ---- Cards ----
 
+// Full button text, with a shorter version shown instead on phones.
+function label(full, short) {
+  return [el('span', { class: 'label-full' }, full), el('span', { class: 'label-short' }, short)];
+}
+
 function card(v) {
   const prog = progress.get(v.id);
   const status = statusOf(prog, v);
@@ -179,12 +184,12 @@ function card(v) {
       el('div', { class: 'meta' }, `${formatCount(v.views)} views · ${formatAge(v.publishedAt)}`),
       el('div', { class: 'actions' },
         status !== 'finished'
-          ? el('button', { class: 'btn small', onclick: () => mark(v, 'finished') }, '✓ Mark finished')
+          ? el('button', { class: 'btn small', title: 'Mark finished', onclick: () => mark(v, 'finished') }, label('✓ Mark finished', '✓ Finished'))
           : null,
         status !== 'unwatched'
-          ? el('button', { class: 'btn small', onclick: () => mark(v, 'unwatched') }, '↺ Mark unwatched')
+          ? el('button', { class: 'btn small', title: 'Mark unwatched', onclick: () => mark(v, 'unwatched') }, label('↺ Mark unwatched', '↺ Unwatched'))
           : null,
-        el('a', { class: 'btn small', href: youtubeUrl(v.id, status === 'started' ? positionOf(prog, v) : 0), target: '_blank', rel: 'noopener' }, 'Open on YouTube ↗'))));
+        el('a', { class: 'btn small', href: youtubeUrl(v.id, status === 'started' ? positionOf(prog, v) : 0), target: '_blank', rel: 'noopener', title: 'Open on YouTube' }, label('Open on YouTube ↗', 'YouTube ↗')))));
   return node;
 }
 
