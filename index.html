@@ -14,13 +14,15 @@
     <a class="brand" href="index.html"><span class="logo"></span>Subscription Search</a>
     <nav>
       <a href="index.html" class="active">Browse</a>
+      <a href="index.html?group=Favourites" class="nav-fav" title="Videos from your favourite channels"><span class="star">★</span><span class="nav-label"> Favourites</span></a>
       <a href="channels.html">Channels</a>
       <a href="groups.html">Groups</a>
       <a href="settings.html">Settings</a>
     </nav>
-    <span class="spacer"></span>
-    <span class="sync-status" id="syncStatus"></span>
-    <button class="btn primary" id="syncBtn">Sync new videos</button>
+    <div class="topbar-actions">
+      <span class="sync-status" id="syncStatus"></span>
+      <button class="btn primary" id="syncBtn">Sync new videos</button>
+    </div>
   </header>
 
   <main class="layout">

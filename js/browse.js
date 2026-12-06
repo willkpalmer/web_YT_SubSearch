@@ -1,6 +1,6 @@
 import * as store from './store.js';
 import { syncAll, syncChannel } from './youtube.js';
-import { groupsOf } from './groups.js';
+import { groupsOf, FAVOURITES } from './groups.js';
 import { el, formatAge, formatCount, formatDuration, youtubeUrl, statusOf, percentOf, positionOf, fold } from './common.js';
 
 const PAGE_SIZE = 60;
@@ -289,7 +289,9 @@ function renderGroupBanner(counts) {
       el('h1', {}, pageGroup),
       el('div', { class: 'meta' }, group
         ? `${group.channels.length} channel${group.channels.length === 1 ? '' : 's'} \u00b7 ${videoCount.toLocaleString()} videos`
-        : 'No channels in this group. Groups are updated each time you sync.')),
+        : pageGroup === FAVOURITES
+          ? el('span', {}, 'No favourites yet. Star channels on the ', el('a', { href: 'channels.html' }, 'Channels'), ' page.')
+          : 'No channels in this group. Groups are updated each time you sync.')),
     el('div', { class: 'actions' },
       el('button', { class: 'btn', id: 'showAllBtn', disabled: true, title: 'Load every matching video instead of clicking Show more repeatedly', onclick: () => { showAll = true; renderMore(); } }, 'Show all videos'),
       el('a', { class: 'btn', href: 'groups.html' }, '\u2190 All groups')));
@@ -361,7 +363,9 @@ if (pageGroup) {
   new ResizeObserver(() => {
     document.documentElement.style.setProperty('--banner-h', `${banner.offsetHeight}px`);
   }).observe(banner);
-  document.querySelectorAll('.topbar nav a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === 'groups.html'));
+  // Favourites has its own menu item; other groups highlight "Groups".
+  const navHref = pageGroup === FAVOURITES ? `index.html?group=${FAVOURITES}` : 'groups.html';
+  document.querySelectorAll('.topbar nav a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === navHref));
 }
 if (pageChannelId) {
   $('channelFilter').hidden = true;

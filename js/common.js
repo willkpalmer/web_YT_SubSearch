@@ -11,9 +11,11 @@ if (topbar) {
   const when = built.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
   const tag = document.createElement('span');
   tag.className = 'app-version';
-  tag.textContent = `v${VERSION} \u00b7 ${when}`;
-  tag.title = `Version ${VERSION}, published ${built.toUTCString()}`;
-  topbar.append(tag);
+  // The date is dropped on narrower screens to keep the top bar compact (title shows it).
+  tag.append(`v${VERSION}`, Object.assign(document.createElement('span'), { className: 'app-version-date', textContent: ` \u00b7 ${when}` }));
+  tag.title = `Version ${VERSION}, published ${when}`;
+  // Sits with the Sync button etc. where there is one, so they wrap onto a new row together.
+  (topbar.querySelector('.topbar-actions') || topbar).append(tag);
 }
 
 export function formatDuration(sec) {
