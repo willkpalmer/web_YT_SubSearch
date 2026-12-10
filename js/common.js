@@ -1,5 +1,5 @@
 // Shared formatting helpers.
-import { getSettings } from './store.js';
+import { getSettings, saveSettings, getAll, downloadBackup, keepStorage } from './store.js';
 import { VERSION, BUILT } from './version.js';
 
 const settings = getSettings();
@@ -16,6 +16,35 @@ if (topbar) {
   tag.title = `Version ${VERSION}, published ${when}`;
   // Sits with the Sync button etc. where there is one, so they wrap onto a new row together.
   (topbar.querySelector('.topbar-actions') || topbar).append(tag);
+}
+
+// Once there's data worth keeping: ask the browser not to clear it, and every couple of
+// weeks offer a one-click backup (not on Settings, which has its own Backup section,
+// or on the player page).
+const BACKUP_EVERY = 14 * 86400000;
+const SNOOZE = 7 * 86400000;
+if (topbar && !/(settings|watch)\.html$/.test(location.pathname)) {
+  getAll('channels').then((channels) => {
+    if (!channels.length) return;
+    keepStorage();
+    const s = getSettings();
+    const now = Date.now();
+    if (now - (s.lastBackup || 0) < BACKUP_EVERY || now < (s.backupSnoozedUntil || 0)) return;
+    const favs = channels.filter((c) => c.favourite).length;
+    const bar = document.createElement('div');
+    bar.className = 'backup-notice';
+    const text = document.createElement('span');
+    text.textContent = `${s.lastBackup ? `Your last backup was ${formatAge(s.lastBackup)}.` : 'You haven\u2019t backed up yet.'} `
+      + `Your ${channels.length} channel${channels.length === 1 ? '' : 's'}${favs ? `, ${favs} favourite${favs === 1 ? '' : 's'}` : ''} and watch progress are only saved in this browser.`;
+    const save = Object.assign(document.createElement('button'), { className: 'btn small primary', textContent: 'Download backup' });
+    save.onclick = async () => { await downloadBackup(); bar.remove(); };
+    const later = Object.assign(document.createElement('button'), { className: 'btn small', textContent: 'Remind me later' });
+    later.onclick = () => { saveSettings({ backupSnoozedUntil: Date.now() + SNOOZE }); bar.remove(); };
+    bar.append(text, save, later);
+    topbar.after(bar);
+  }).catch(() => {});
+} else if (topbar) {
+  getAll('channels').then((c) => { if (c.length) keepStorage(); }).catch(() => {});
 }
 
 export function formatDuration(sec) {

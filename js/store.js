@@ -95,6 +95,8 @@ const DEFAULT_SETTINGS = {
   finishThreshold: 90,
   finishRemaining: 3,
   lastSync: 0,
+  lastBackup: 0,
+  backupSnoozedUntil: 0,
   // How the full subscription list was last imported, so "Sync all" can refresh it:
   // { type: 'oauth' } or { type: 'public', channelId }.
   subsSource: null,
@@ -115,6 +117,31 @@ export function saveSettings(patch) {
 }
 
 // ---- Backup ----
+
+// Download everything (channels with favourites and groups, watch progress, settings
+// except keys) as a JSON file, and remember when, for the backup reminder.
+export async function downloadBackup() {
+  const blob = new Blob([JSON.stringify(await exportAll(), null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `subscription-search-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  saveSettings({ lastBackup: Date.now(), backupSnoozedUntil: 0 });
+}
+
+// Ask the browser to keep this site's data instead of clearing it when space runs low
+// or (in Safari) after a week without a visit. Returns true/false, or null if unsupported.
+export async function keepStorage() {
+  if (!navigator.storage?.persist) return null;
+  try {
+    return (await navigator.storage.persisted()) || (await navigator.storage.persist());
+  } catch {
+    return false;
+  }
+}
 
 export async function exportAll() {
   const settings = getSettings();

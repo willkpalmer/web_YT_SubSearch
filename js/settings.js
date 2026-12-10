@@ -340,12 +340,22 @@ $('historyFile').addEventListener('change', (e) => guard('historyMsg', async () 
 
 // ---- 5. Backup ----
 
+async function showBackupStatus() {
+  const { lastBackup } = store.getSettings();
+  const kept = await store.keepStorage();
+  $('backupStatus').textContent = [
+    lastBackup ? `Last backup: ${formatAge(lastBackup)}.` : 'No backup exported from this browser yet.',
+    kept === true ? 'This browser has agreed to keep the app\u2019s data.'
+      : kept === false ? 'This browser may clear the app\u2019s data to free space, so keep a recent backup.'
+        : '',
+  ].filter(Boolean).join(' ');
+}
+
 $('exportBtn').addEventListener('click', async () => {
-  const blob = new Blob([JSON.stringify(await store.exportAll(), null, 1)], { type: 'application/json' });
-  const a = el('a', { href: URL.createObjectURL(blob), download: `subscription-search-backup-${new Date().toISOString().slice(0, 10)}.json` });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  await store.downloadBackup();
+  showBackupStatus();
 });
+showBackupStatus();
 
 $('importFile').addEventListener('change', (e) => guard('backupMsg', async () => {
   const file = e.target.files[0];

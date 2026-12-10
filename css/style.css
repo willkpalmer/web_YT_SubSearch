@@ -59,6 +59,8 @@ button, input, select {
 .topbar nav a.active, .topbar nav a:hover { background: var(--chip); color: var(--text); }
 .topbar .spacer { flex: 1; }
 .sync-status { color: var(--muted); font-size: 13px; }
+.backup-notice { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 8px 20px; background: var(--chip); border-bottom: 1px solid var(--border); font-size: 13px; }
+.backup-notice span { flex: 1; min-width: 220px; }
 /* Keep each top-bar label on one line; the bar wraps between items instead. */
 .brand, .topbar nav a, .topbar .btn, .sync-status { white-space: nowrap; }
 .topbar nav { flex-wrap: wrap; }
